@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microbio Invader</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Intro -->
+    <div id="screen-intro" class="screen active">
+      <div class="intro-card">
+        <div class="logo">🧫</div>
+        <h1>Microbio Invader</h1>
+        <p class="tagline">Diagnostique. Trate. Salve.</p>
+        <p class="intro-desc">
+          Analise o caso clínico, solicite exames laboratoriais
+          e identifique o patógeno responsável pela infecção.
+        </p>
+        <div class="scoring-pills">
+          <span>Base 100 pts</span>
+          <span>Exame −10 pts</span>
+          <span>Diagnóstico +50 pts</span>
+          <span>Tratamento +50 pts</span>
+        </div>
+        <button class="btn btn-primary btn-large" id="btn-start">Iniciar Caso</button>
+      </div>
+    </div>
+
+    <!-- Jogo -->
+    <div id="screen-game" class="screen">
+      <header class="game-header">
+        <span class="case-label">Caso <strong id="case-count">1</strong></span>
+        <div class="header-scores">
+          <span>Pontos: <strong id="current-score">100</strong></span>
+          <span>Total: <strong id="total-score">0</strong></span>
+        </div>
+      </header>
+
+      <div class="card patient-card">
+        <div class="card-label">CASO CLÍNICO</div>
+        <p id="presentation"></p>
+        <ul id="symptoms"></ul>
+      </div>
+
+      <div id="discoveries-bar" class="discoveries-bar hidden">
+        <span class="discoveries-label">ACHADOS</span>
+        <div id="discoveries-tags"></div>
+      </div>
+
+      <div id="action-panel"></div>
+    </div>
+
+    <!-- Resultado -->
+    <div id="screen-result" class="screen">
+      <div class="card result-card">
+        <div class="result-header">
+          <div class="logo">🧫</div>
+          <h2>Resultado do Caso</h2>
+        </div>
+        <div id="result-content"></div>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="btn-new-case">Novo Caso</button>
+          <button class="btn btn-outline" id="btn-end">Encerrar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
